@@ -1,6 +1,6 @@
 [package]
 name = "copypasta-ext"
-version = "0.4.4"
+version = "0.4.5"
 authors = ["Tim Visée <3a4fb3964f@sinenomine.email>"]
 description = "A clipboard library providing useful extensions for copypasta."
 repository = "https://gitlab.com/timvisee/copypasta-ext"
@@ -20,18 +20,18 @@ x11-fork = ["libc", "x11-clipboard"]
 wayland-bin = ["which"]
 
 [dependencies]
-copypasta = "=0.8.2"
+copypasta = "0.10"
 
 # Feature: osc52
 base64 = { version = "0.21", optional = true }
 
 [target.'cfg(all(unix, not(any(target_os="macos", target_os="android", target_os="emscripten"))))'.dependencies]
 # Feature: x11-bin
-which = { version = "4.0", optional = true }
+which = { version = "6.0", optional = true }
 
 # Feature: x11-fork
 libc = { version = "0.2", optional = true }
-x11-clipboard = { version = "0.7.0", optional = true }
+x11-clipboard = { version = "0.9", optional = true }
 
 [package.metadata.docs.rs]
 all-features = true
