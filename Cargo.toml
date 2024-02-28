@@ -10,7 +10,7 @@ readme = "README.md"
 keywords = ["clipboard"]
 exclude = ["/.github"]
 edition = "2018"
-rust-version = "1.65"
+rust-version = "1.66"
 
 [features]
 default = ["x11-bin", "x11-fork", "wayland-bin"]
