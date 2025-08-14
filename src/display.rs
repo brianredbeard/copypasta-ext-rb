@@ -112,6 +112,13 @@ impl DisplayServer {
                 .ok()
                 .map(|c| -> Box<dyn ClipboardProviderExt> { Box::new(c) }),
             DisplayServer::Tty => {
+                #[cfg(feature = "osc5522")]
+                {
+                    let context = crate::osc5522::ClipboardContext::new();
+                    if let Ok(context) = context {
+                        return Some(Box::new(context));
+                    }
+                }
                 #[cfg(feature = "osc52")]
                 {
                     let context = crate::osc52::ClipboardContext::new();

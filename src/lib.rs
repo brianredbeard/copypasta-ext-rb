@@ -11,6 +11,8 @@
 //!   invokes `wl-copy`/`wl-paste` to set clipboard on Wayland
 //! - [`Osc52ClipboardContext`](https://docs.rs/copypasta-ext/*/copypasta_ext/osc52/index.html):
 //!   use OSC 52 escape sequence to set clipboard contents
+//! - [`Osc5522ClipboardContext`](https://docs.rs/copypasta-ext/*/copypasta_ext/osc5522/index.html):
+//!   use OSC 5522 escape sequence to set clipboard contents (kitty protocol)
 //! - [`CombinedClipboardProvider`](https://docs.rs/copypasta-ext/*/copypasta_ext/struct.CombinedClipboardContext.html):
 //!   combine two providers, use different for getting/setting clipboard
 //!
@@ -67,6 +69,8 @@ mod combined;
 pub mod display;
 #[cfg(feature = "osc52")]
 pub mod osc52;
+#[cfg(feature = "osc5522")]
+pub mod osc5522;
 #[cfg(all(
     feature = "wayland-bin",
     unix,

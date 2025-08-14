@@ -1,9 +1,9 @@
 [package]
-name = "copypasta-ext"
+name = "copypasta-ext-rb"
 version = "0.4.5"
-authors = ["Tim Visée <3a4fb3964f@sinenomine.email>"]
+authors = ["Tim Visée <3a4fb3964f@sinenomine.email>", "Brian 'redbeard' Harrington <redbeard@dead-city.org>"]
 description = "A clipboard library providing useful extensions for copypasta."
-repository = "https://gitlab.com/timvisee/copypasta-ext"
+repository = "https://gitlab.com/btianredbeard/copypasta-ext-rb"
 build = "build.rs"
 license = "MIT / Apache-2.0"
 readme = "README.md"
@@ -16,6 +16,7 @@ rust-version = "1.66"
 default = ["x11-bin", "x11-fork", "wayland-bin"]
 
 osc52 = ["base64"]
+osc5522 = ["base64"]
 x11-bin = ["which"]
 x11-fork = ["libc", "x11-clipboard"]
 wayland-bin = ["which"]

@@ -1,29 +1,7 @@
-[![Build status on GitLab CI][gitlab-ci-master-badge]][gitlab-ci-link]
-[![Newest release on crates.io][crate-version-badge]][crate-link]
-[![Documentation][docs-badge]][docs]
-[![Number of downloads on crates.io][crate-download-badge]][crate-link]
-[![Project license][crate-license-badge]](#License)
+# copypasta-ext-rb
+A fork of a fork of the [`copypasta`][copypasta] library.
 
-[crate-download-badge]: https://img.shields.io/crates/d/copypasta-ext.svg
-[crate-license-badge]: https://img.shields.io/crates/l/copypasta-ext.svg
-[crate-link]: https://crates.io/crates/copypasta-ext
-[crate-version-badge]: https://img.shields.io/crates/v/copypasta-ext.svg
-[docs-badge]: https://docs.rs/copypasta-ext/badge.svg
-[docs]: https://docs.rs/copypasta-ext
-[gitlab-ci-link]: https://gitlab.com/timvisee/copypasta-ext/pipelines
-[gitlab-ci-master-badge]: https://gitlab.com/timvisee/copypasta-ext/badges/master/pipeline.svg
-
-# copypasta-ext
-A clipboard library providing useful extensions for the
-[`copypasta`][copypasta] library.
-
-I had a growing annoyance with `copypasta`, because the clipboard is
-cleared on the Linux/X11 platform when your application exits as per X11
-design. The crate maintainer didn't want to implement workarounds (for valid
-reasons). This `copypasta-ext` crate provides additional
-clipboard contexts that solve this, along with a few other additions.
-
-Here are some of these additions:
+On top of the original features:
 
 - [`X11ForkClipboardProvider`](https://docs.rs/copypasta-ext/*/copypasta_ext/x11_fork/index.html):
   forks process and sets clipboard, keeps contents after exit
@@ -34,13 +12,21 @@ Here are some of these additions:
 - [`CombinedClipboardProvider`](https://docs.rs/copypasta-ext/*/copypasta_ext/struct.CombinedClipboardContext.html):
   combine two providers, use different for getting/setting clipboard
 
+Additionally this fork provides the following feature:
+
+- [`Osc5522ClipboardContext`](https://docs.rs/copypasta-ext/*/copypasta_ext/osc5522/index.html):
+  use OSC 5522 escape sequence to set clipboard contents (kitty protocol)
+
 To guess at runtime what clipboard provider is best used see the [`DisplayServer`](https://docs.rs/copypasta-ext/*/copypasta_ext/display/enum.DisplayServer.html) class.
 Enable all desired compiler feature flags for clipboard systems to support, and
 use `DisplayServer::select().try_context()` to obtain a clipboard context.
 
-This crate should work with the latest [`copypasta`][copypasta]. Feel free to
-open an issue or pull request otherwise. The `copypasta` crate is exposed as
-`copypasta_ext::copypasta`.
+## Add to Cargo.toml
+
+```toml
+[dependencies]
+copypasta_ext-rb = { git = "https://github.com/brianredbeard/copypasta-ext-rb" }
+```
 
 ## Example
 Get and set clipboard contents. Keeps contents in X11 clipboard after exit by
